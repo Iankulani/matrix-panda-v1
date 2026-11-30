@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accurate Cyber Defense – Cyber Security Streaming</title>
+<style>
+:root{--bg:#030a2e;--blue:#1d4dff;--sky:#4aa3ff;--purple:#8b5cf6;--orange:#ff8a2b;--text:#eaf1ff;--muted:#a9b8e6;--card:rgba(10,24,90,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#0f2bb8 0%,#06125a 45%,var(--bg) 100%) fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.5}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dot{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite ease-in-out}
+@keyframes tw{50%{opacity:.15}}
+.star{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,#ffd27a,rgba(255,210,122,0));border-radius:2px;transform:rotate(35deg);opacity:0;animation:shoot 4s infinite linear;filter:drop-shadow(0 0 6px #ffd27a)}
+@keyframes shoot{0%{opacity:0;translate:0 0}8%{opacity:1}35%{opacity:0;translate:420px 300px}100%{opacity:0;translate:420px 300px}}
+.box{position:absolute;bottom:-80px;border:1.5px solid;border-radius:6px;animation:rise linear infinite;opacity:.5}
+@keyframes rise{to{transform:translateY(-120vh) rotate(360deg)}}
+.snow{position:absolute;top:-10px;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
+main,header,footer{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.brand svg{width:40px;height:40px}
+.pill{font-size:.8rem;padding:6px 12px;border-radius:99px;background:rgba(255,138,43,.15);border:1px solid var(--orange);color:#ffc999}
+.hero{text-align:center;padding:6vh 5vw 4vh;position:relative}
+.tree{position:absolute;bottom:0;width:clamp(70px,13vw,150px);animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+.tree.l{left:4vw}.tree.r{right:4vw;animation-delay:-2.5s}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.tag{display:inline-block;margin-bottom:14px;color:var(--orange);font-weight:700;letter-spacing:3px;font-size:.85rem}
+h1{font-size:clamp(2.2rem,7vw,4.8rem);line-height:1.05;font-weight:900;background:linear-gradient(90deg,#fff,var(--sky),var(--purple),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200%}}
+.sub{max-width:620px;margin:18px auto 26px;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;padding:14px 28px;border-radius:12px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 0 24px rgba(29,77,255,.6);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 36px rgba(139,92,246,.8)}
+.btn.o{background:linear-gradient(135deg,var(--orange),#ff5c2b);box-shadow:0 0 24px rgba(255,138,43,.5)}
+.btn.p{background:#0070ba}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:3vh 5vw;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid rgba(74,163,255,.35);border-radius:16px;padding:22px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--orange)}
+.card h3{margin-bottom:6px;color:var(--sky)}.card p{color:var(--muted);font-size:.95rem}
+.ico{font-size:1.8rem;margin-bottom:8px}
+#join{padding:5vh 5vw 8vh}
+.pay{max-width:520px;margin:auto;text-align:center;background:var(--card);border:2px solid var(--blue);border-radius:22px;padding:30px 24px;box-shadow:0 0 50px rgba(29,77,255,.45);backdrop-filter:blur(10px)}
+.price{font-size:3.4rem;font-weight:900;margin:6px 0}
+.price s{font-size:1.4rem;color:var(--muted);margin-right:8px}
+.price small{font-size:1rem;color:var(--muted);font-weight:500}
+.promo{display:flex;gap:8px;margin:16px 0 6px}
+.promo input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--sky);background:rgba(3,10,46,.8);color:#fff;font:inherit}
+.promo button{padding:12px 18px;border-radius:10px;border:0;background:var(--purple);color:#fff;font-weight:700;cursor:pointer}
+#msg{min-height:1.4em;font-size:.9rem;margin-bottom:10px}
+.ok{color:#6dffb0}.bad{color:#ff8a8a}
+.methods{display:grid;gap:12px;margin-top:8px}
+.air{padding:12px;border-radius:12px;border:1px dashed var(--orange);color:#ffd9b3;font-size:.95rem}
+.air b{user-select:all}
+#confirm,#access{display:none;margin-top:18px}
+#access{padding:18px;border-radius:14px;background:rgba(109,255,176,.1);border:1px solid #6dffb0}
+.hint{color:var(--muted);font-size:.8rem;margin-top:12px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tree" viewBox="0 0 100 135">
+<polygon points="50,2 54,12 64,12 56,18 59,28 50,22 41,28 44,18 36,12 46,12" fill="#ff8a2b"/>
+<polygon points="50,24 30,60 50,60" fill="#2f6bff"/><polygon points="50,24 70,60 50,60" fill="#1536b8"/>
+<polygon points="50,44 20,92 50,92" fill="#8b5cf6"/><polygon points="50,44 80,92 50,92" fill="#5a31c9"/>
+<polygon points="50,70 8,120 50,120" fill="#4aa3ff"/><polygon points="50,70 92,120 50,120" fill="#1f63d6"/>
+<polygon points="50,24 30,60 50,52" fill="#fff" opacity=".18"/><polygon points="50,44 20,92 50,80" fill="#fff" opacity=".15"/><polygon points="50,70 8,120 50,104" fill="#fff" opacity=".15"/>
+<rect x="43" y="120" width="14" height="13" fill="#ff8a2b"/>
+</symbol>
+</svg>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100"><path d="M50 5 90 20v32c0 22-16 38-40 45C26 90 10 74 10 52V20z" fill="#1d4dff" stroke="#fff" stroke-width="6"/><text x="50" y="60" font-size="30" font-weight="900" font-style="italic" fill="#fff" text-anchor="middle" font-family="Arial">ACD</text></svg>
+    <span>Accurate Cyber Defense</span>
+  </div>
+  <span class="pill">🎄 Christmas Special</span>
+</header>
+
+<main>
+<section class="hero">
+  <span class="tag">CYBER SECURITY STREAMING ONLY</span>
+  <h1>Don’t be left behind.<br>Stream on Accurate Cyber Defense</h1>
+  <p class="sub">Live cyber security streams, hands-on defense, real threats explained simply. Join the community protecting businesses, banks and people.</p>
+  <a class="btn o" href="#join">Join now – £50</a>
+  <svg class="tree l" viewBox="0 0 100 135"><use href="#tree"/></svg>
+  <svg class="tree r" viewBox="0 0 100 135"><use href="#tree"/></svg>
+</section>
+
+<section class="grid">
+  <div class="card"><div class="ico">📡</div><h3>Live Streams</h3><p>Watch real cyber security sessions live, with Q&amp;A.</p></div>
+  <div class="card"><div class="ico">🛡️</div><h3>Defense First</h3><p>Learn monitoring, detection and hardening step by step.</p></div>
+  <div class="card"><div class="ico">💬</div><h3>Private Discord</h3><p>Get instant access to the community after you pay.</p></div>
+</section>
+
+<section id="join">
+  <div class="pay">
+    <h2>🎄 Get Streaming Access</h2>
+    <div class="price"><s id="old" hidden>£50</s><span id="amt">£50</span> <small>GBP</small></div>
+    <div class="promo"><input id="code" placeholder="Promo code (optional)" autocomplete="off"><button id="apply" type="button">Apply</button></div>
+    <div id="msg"></div>
+    <div class="methods">
+      <a class="btn p" id="pp" href="#" target="_blank" rel="noopener">Pay with PayPal</a>
+      <div class="air">📱 Airtel Money: <b>+265988061969</b><br><small>Send the amount shown above, then confirm below.</small></div>
+    </div>
+    <div id="confirm"><button class="btn" id="paid" type="button">✅ I’ve paid – unlock access</button></div>
+    <div id="access">🎉 Payment confirmed! Join us on Discord:<br><br><a class="btn o" id="dlink" href="#" target="_blank" rel="noopener">Open Discord</a></div>
+    <p class="hint">Secure payment to Accurate Cyber Defense.</p>
+  </div>
+</section>
+</main>
+<footer>© Accurate Cyber Defense · Merry Christmas 🎄</footer>
+
+<script>
+(function(){
+var bg=document.getElementById('bg'),R=Math.random;
+function mk(c,s){var e=document.createElement('div');e.className=c;for(var k in s)e.style[k]=s[k];bg.appendChild(e);return e}
+for(var i=0;i<90;i++)mk('dot',{left:R()*100+'%',top:R()*100+'%',animationDelay:R()*3+'s',opacity:.3+R()*.7});
+for(var i=0;i<9;i++)mk('star',{left:R()*70+'%',top:R()*50+'%',animationDelay:R()*8+'s',animationDuration:3+R()*4+'s'});
+var cols=['#4aa3ff','#8b5cf6','#ff8a2b','#1d4dff'];
+for(var i=0;i<16;i++){var z=20+R()*50;mk('box',{left:R()*100+'%',width:z+'px',height:z+'px',borderColor:cols[i%4],animationDuration:14+R()*18+'s',animationDelay:-R()*20+'s',boxShadow:'0 0 14px '+cols[i%4]})}
+for(var i=0;i<24;i++){var s=mk('snow',{left:R()*100+'%',fontSize:8+R()*12+'px',animationDuration:8+R()*10+'s',animationDelay:-R()*12+'s'});s.textContent='❄'}
+
+var P=[60,61,58,57,56,58,59],price=50,PP='https://paypal.me/accuratecyberdefense/';
+var D=[104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,99,111,109,47,99,104,97,110,110,101,108,115,47,49,51,55,51,56,53,51,55,50,54,49,49,54,50,56,50,52,50,48,47,49,51,55,51,56,53,51,55,50,55,51,48,55,53,57,53,56,50,50];
+var $=function(i){return document.getElementById(i)};
+function setPrice(){$('amt').textContent='£'+price;$('pp').href=PP+price+'GBP'}
+setPrice();
+$('apply').onclick=function(){
+  var v=$('code').value.trim(),ok=v.length===P.length;
+  for(var i=0;ok&&i<P.length;i++)ok=v.charCodeAt(i)===P[i]-7;
+  var m=$('msg');
+  if(ok){price=30;$('old').hidden=false;m.className='ok';m.textContent='Promo applied – you get a special price!'}
+  else{price=50;$('old').hidden=true;m.className='bad';m.textContent=v?'Invalid promo code.':'Enter a code first.'}
+  setPrice();
+};
+function showConfirm(){$('confirm').style.display='block'}
+$('pp').addEventListener('click',showConfirm);
+document.querySelector('.air').addEventListener('click',showConfirm);
+$('paid').onclick=function(){
+  $('dlink').href=D.map(function(c){return String.fromCharCode(c)}).join('');
+  $('access').style.display='block';$('confirm').style.display='none';
+  $('access').scrollIntoView({behavior:'smooth',block:'center'});
+};
+})();
+</script>
+</body>
+</html>
