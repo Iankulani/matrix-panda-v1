@@ -70,6 +70,6 @@ python3 matrix-panda-v1.py
 python3 matrix-panda-v1.py
 ```
 
-# Star History
+# 🌠 Star History
 
 ![Star History](https://shieldcn.dev/chart/github/stars/Iankulani/matrix-panda-v1.svg?theme=violet)
